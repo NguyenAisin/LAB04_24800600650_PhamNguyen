@@ -1,6 +1,6 @@
 ﻿namespace frm_bai01_tuan04
 {
-    partial class frm_Bai01
+    partial class FrmChinh
     {
         /// <summary>
         ///  Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_Bai01));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmChinh));
             lblTieuDeQLThongTinSV = new Label();
             lblThongTinSV = new Label();
             lblHoTen = new Label();

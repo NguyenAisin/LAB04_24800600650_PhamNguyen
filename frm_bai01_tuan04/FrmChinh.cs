@@ -1,4 +1,5 @@
 
+using bai01_tuan04;
 using bai01_tuan04.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualBasic;
@@ -8,9 +9,9 @@ using System.Windows.Forms;
 
 namespace frm_bai01_tuan04
 {
-    public partial class frm_Bai01 : Form
+    public partial class FrmChinh : Form
     {
-        public frm_Bai01()
+        public FrmChinh()
         {
             InitializeComponent();
         }
@@ -74,13 +75,13 @@ namespace frm_bai01_tuan04
 
                 dataGridViewQLSV.DataSource = ds;
 
-                dataGridViewQLSV.Columns["Id"].Visible = false;
-                dataGridViewQLSV.Columns["MaSV"].HeaderText = "Mã SV";
-                dataGridViewQLSV.Columns["HoTen"].HeaderText = "Họ Tên";
-                dataGridViewQLSV.Columns["NgaySinh"].HeaderText = "Ngày sinh";
-                dataGridViewQLSV.Columns["GioiTinh"].HeaderText = "Giới tính";
-                dataGridViewQLSV.Columns["TenKhoa"].HeaderText = "Khoa";
-                dataGridViewQLSV.Columns["DiemTB"].HeaderText = "Điểm TB";
+                dataGridViewQLSV.Columns["Id"]!.Visible = false;
+                dataGridViewQLSV.Columns["MaSV"]!.HeaderText = "Mã SV";
+                dataGridViewQLSV.Columns["HoTen"]!.HeaderText = "Họ Tên";
+                dataGridViewQLSV.Columns["NgaySinh"]!.HeaderText = "Ngày sinh";
+                dataGridViewQLSV.Columns["GioiTinh"]!.HeaderText = "Giới tính";
+                dataGridViewQLSV.Columns["TenKhoa"]!.HeaderText = "Khoa";
+                dataGridViewQLSV.Columns["DiemTB"]!.HeaderText = "Điểm TB";
 
                 lblTongSoSinhVien.Text = "Tổng số sinh viên: " + ds.Count;
             }
@@ -146,7 +147,7 @@ namespace frm_bai01_tuan04
         }
 
         // Chọn sinh viên trên bảng
-        private void dataGridViewQLSV_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dataGridViewQLSV_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
 
@@ -156,7 +157,7 @@ namespace frm_bai01_tuan04
             txtHoTen.Text = row.Cells["HoTen"].Value?.ToString();
             dateNgaySinh.Value = Convert.ToDateTime(row.Cells["NgaySinh"].Value);
 
-            string gioiTinh = row.Cells["GioiTinh"].Value?.ToString();
+            string gioiTinh = row.Cells["GioiTinh"].Value?.ToString() ?? "";
 
             rdBtnNam.Checked = gioiTinh == "Nam";
             rdBtnNu.Checked = gioiTinh == "Nữ";
@@ -200,38 +201,18 @@ namespace frm_bai01_tuan04
             lblTrangThai.Text = "Thêm sinh viên thành công!";
             MessageBox.Show("Thêm sinh viên thành công!");
         }
-
         // Thêm khoa
         private void btnThemKhoa_Click(object sender, EventArgs e)
         {
-            string tenKhoa = Interaction.InputBox(
-                "Nhập tên khoa mới:", "Thêm khoa", "");
-
-            if (string.IsNullOrWhiteSpace(tenKhoa)) return;
-
-            tenKhoa = tenKhoa.Trim();
-
-            using (var db = new QuanLySinhVienDbContext())
+            using (FrmThemKhoa frm = new FrmThemKhoa())
             {
-                if (db.Khoas.Any(k => k.TenKhoa == tenKhoa))
-                {
-                    MessageBox.Show("Khoa đã tồn tại!");
-                    return;
-                }
-
-                db.Khoas.Add(new Khoa
-                {
-                    TenKhoa = tenKhoa
-                });
-
-                db.SaveChanges();
+                frm.ShowDialog();
             }
 
             LoadKhoa();
-            comboBoxKhoa.Text = tenKhoa;
+            LoadSinhVien();
 
-            lblTrangThai.Text = "Thêm khoa thành công!";
-            MessageBox.Show("Thêm khoa thành công!");
+            lblTrangThai.Text = "Đã cập nhật danh sách khoa";
         }
 
         // Sửa sinh viên
